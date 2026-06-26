@@ -1,24 +1,56 @@
 {
   "expo": {
-    "name": "sppaints-scanner",
+    "name": "SPPaints Scanner",
     "slug": "sppaints-scanner",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "ios": {
-      "supportsTablet": true
-    },
     "android": {
+      "package": "com.sppaints.scanner",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ],
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0a84ff",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       }
     },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.sppaints.scanner",
+      "infoPlist": {
+        "NSCameraUsageDescription": "This app uses the camera to scan barcodes on paint products."
+      }
+    },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow SPPaints Scanner to use the camera to scan barcodes."
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 220,
+          "resizeMode": "contain",
+          "backgroundColor": "#0a84ff"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "e4a32833-2d24-4fd3-b6d7-747f30ece9ed"
+      }
+    },
+    "owner": "hoperx-solutions"
   }
 }

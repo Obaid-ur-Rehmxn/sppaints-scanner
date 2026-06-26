@@ -4,6 +4,9 @@
   "main": "index.js",
   "dependencies": {
     "expo": "~56.0.12",
+    "expo-camera": "~56.0.8",
+    "expo-clipboard": "~56.0.4",
+    "expo-splash-screen": "~56.0.10",
     "expo-status-bar": "~56.0.4",
     "react": "19.2.3",
     "react-native": "0.85.3"
@@ -12,7 +15,12 @@
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "icons": "powershell -ExecutionPolicy Bypass -File scripts/generate-icons.ps1",
+    "build:apk": "eas build --platform android --profile preview"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "eas-cli": "^20.4.0"
+  }
 }
